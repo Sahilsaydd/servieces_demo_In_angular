@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Product, ProductService } from './services/product.service';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,16 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'servieces_demo';
+  productData:Product[] =[];
+constructor(private productService: ProductService){
+
+
+}
+
+getProductData(){
+  this.productData = this.productService.getProducts();
+  console.log(this.productData);
+
+}
+
 }
